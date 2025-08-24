@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Thức Viết Lại Câu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+        .correct {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .incorrect {
+            color: #ef4444;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="container mx-auto p-4 md:p-8 space-y-6">
+
+        <h1 class="text-3xl font-bold text-center text-blue-800">20 Công Thức Viết Lại Câu</h1>
+        <p class="text-center text-gray-600">Điền công thức viết lại tương ứng vào ô trống.</p>
+
+        <div id="questions-container" class="space-y-6">
+            <!-- Các câu hỏi sẽ được tạo ra bằng JavaScript -->
+        </div>
+
+        <div class="text-center mt-8">
+            <button id="check-all-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                Kiểm Tra Tất Cả
+            </button>
+        </div>
+
+        <div id="result-container" class="mt-8 card hidden">
+            <h2 class="text-2xl font-bold text-center">Kết Quả</h2>
+            <p id="score" class="text-xl text-center mt-2"></p>
+        </div>
+
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                original: "Nguyên nhân: Since/As/Because + S + V, S + V",
+                correctAnswer: "Because of/Due to/Owing to + Noun/V-ing, S + V"
+            },
+            {
+                id: 2,
+                original: "Nguyên nhân: Because of/Due to/Owing to + Noun/V-ing, S + V",
+                correctAnswer: "Since/As/Because + S + V, S + V"
+            },
+            {
+                id: 3,
+                original: "Tương phản: Although/Though/Even though + S + V, S + V",
+                correctAnswer: "Despite/In spite of + Noun/V-ing, S + V"
+            },
+            {
+                id: 4,
+                original: "Tương phản: Despite/In spite of + Noun/V-ing, S + V",
+                correctAnswer: "Although/Though/Even though + S + V, S + V"
+            },
+            {
+                id: 5,
+                original: "Tốn thời gian: S + spend + khoảng thời gian + Ving",
+                correctAnswer: "It takes + (sb) + khoảng thời gian + to V"
+            },
+            {
+                id: 6,
+                original: "Tốn thời gian: It takes + (sb) + khoảng thời gian + to V",
+                correctAnswer: "S + spend + khoảng thời gian + Ving"
+            },
+            {
+                id: 7,
+                original: "Quá đến nỗi: S + be/V + so + Adj/Adv. + that…",
+                correctAnswer: "It + be + such + (a/an) + Adj + Noun + that..."
+            },
+            {
+                id: 8,
+                original: "Quá đến nỗi: It + be + such + (a/an) + Adj + Noun + that...",
+                correctAnswer: "S + be/V + so + Adj/Adv. + that..."
+            },
+            {
+                id: 9,
+                original: "Quá đến không thể: S + be + so + adj + that + S + V",
+                correctAnswer: "S + be + too + adj + (for sb) + to V"
+            },
+            {
+                id: 10,
+                original: "Quá đến không thể: S + be + too + adj + (for sb) + to V",
+                correctAnswer: "S + be + so + adj + that + S + V"
+            },
+            {
+                id: 11,
+                original: "Quá đến không thể: It + be + such + Noun + that + S + V",
+                correctAnswer: "S + be + too + adj + (for sb) + to V"
+            },
+            {
+                id: 12,
+                original: "Đủ: S + be + too + adj + (for sb) + to V",
+                correctAnswer: "S + be + not + adj + enough + to V"
+            },
+            {
+                id: 13,
+                original: "Đủ: S + be + not + adj + enough + to V",
+                correctAnswer: "S + be + too + adj + (for sb) + to V"
+            },
+            {
+                id: 14,
+                original: "Lần đầu: This is the first time + S + have/has + V3/-ed",
+                correctAnswer: "S + have/has + never (not) + V3/-ed + before"
+            },
+            {
+                id: 15,
+                original: "Lần đầu: S + have/has + never (not) + V3/-ed + before",
+                correctAnswer: "This is the first time + S + have/has + V3/-ed"
+            },
+            {
+                id: 16,
+                original: "Bắt đầu: S + started/began + doing sth + time + ago",
+                correctAnswer: "S + have/has + V3/-ed + for + khoảng thời gian"
+            },
+            {
+                id: 17,
+                original: "Bắt đầu: S + have/has + V3/-ed + for + khoảng thời gian",
+                correctAnswer: "S + started/began + doing sth + time + ago"
+            },
+            {
+                id: 18,
+                original: "Mãi đến khi: S + didn’t + V (bare) + 0 + until S + V",
+                correctAnswer: "It was not until + S + V + that + S + V"
+            },
+            {
+                id: 19,
+                original: "Thích gì hơn: S + would rather + V nguyên mẫu + than + V nguyên mẫu",
+                correctAnswer: "S + prefer + Ving + to + Ving"
+            },
+            {
+                id: 20,
+                original: "Thích gì hơn: S + prefer + Ving + to + Ving",
+                correctAnswer: "S + would rather + V nguyên mẫu + than + V nguyên mẫu"
+            }
+        ];
+
+        const questionsContainer = document.getElementById('questions-container');
+        const checkAllBtn = document.getElementById('check-all-btn');
+        const resultContainer = document.getElementById('result-container');
+        const scoreElement = document.getElementById('score');
+
+        // Hàm tạo và hiển thị các câu hỏi
+        function renderQuestions() {
+            questionsContainer.innerHTML = '';
+            questions.forEach(q => {
+                const questionCard = document.createElement('div');
+                questionCard.classList.add('card', 'space-y-4');
+                questionCard.innerHTML = `
+                    <div>
+                        <p class="text-lg font-semibold">Công thức ${q.id}:</p>
+                        <p class="text-gray-700 italic">"${q.original}" được viết lại thành...</p>
+                    </div>
+                    <div>
+                        <label for="answer-${q.id}" class="block text-sm font-medium text-gray-700">Công thức viết lại:</label>
+                        <input type="text" id="answer-${q.id}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2 border">
+                    </div>
+                    <div id="feedback-${q.id}" class="hidden text-sm mt-2">
+                        <p class="font-medium">Đáp án đúng: <span class="correct-answer-text"></span></p>
+                    </div>
+                `;
+                questionsContainer.appendChild(questionCard);
+            });
+        }
+
+        // Hàm kiểm tra tất cả câu trả lời và tính điểm
+        function checkAnswers() {
+            let correctCount = 0;
+            questions.forEach(q => {
+                const input = document.getElementById(`answer-${q.id}`);
+                const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                const correctAnswerSpan = feedbackDiv.querySelector('.correct-answer-text');
+
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = q.correctAnswer.trim().toLowerCase();
+
+                feedbackDiv.classList.remove('hidden');
+                correctAnswerSpan.textContent = q.correctAnswer;
+
+                if (userAnswer === correctAnswer) {
+                    input.classList.remove('border-red-500');
+                    input.classList.add('border-green-500');
+                    input.style.backgroundColor = '#d1fae5';
+                    correctCount++;
+                } else {
+                    input.classList.remove('border-green-500');
+                    input.classList.add('border-red-500');
+                    input.style.backgroundColor = '#fee2e2';
+                }
+            });
+
+            // Hiển thị kết quả
+            resultContainer.classList.remove('hidden');
+            scoreElement.textContent = `Bạn đã làm đúng ${correctCount} trên ${questions.length} câu.`;
+        }
+
+        // Gán sự kiện cho nút "Kiểm tra"
+        checkAllBtn.addEventListener('click', checkAnswers);
+
+        // Khởi tạo trang web
+        window.onload = renderQuestions;
+
+    </script>
+</body>
+</html>
